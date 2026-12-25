@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мэргэжил сонголт</title>
+<meta name="description" content="Эмч, цагдаа, багш, инженер, программист, хуульч мэргэжлийн суралцах чиглэл, чадвар, үүрэг.">
+<meta name="claude:search" content="Мэргэжил сонголтын танилцуулга хуудас. Эмч, цагдаа, багш, инженер, программист, хуульч мэргэжлийг сонгож суралцах чиглэл, шаардлагатай чадвар, үүргийг харна.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4fa;--ink:#10263f;--card:#fff;--blue:#1d5fa8;--sun:#f4b400;color-scheme:light}
+*{box-sizing:inherit}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b2b;--ink:#e8f0f9;--card:#172a41;--blue:#7fb6f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b2b;--ink:#e8f0f9;--card:#172a41;--blue:#7fb6f0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:40px 20px}
+h1{font-size:clamp(2rem,9vw,3.6rem);line-height:1.05;margin:0 0 12px;font-weight:800}
+.lead{max-width:34em;margin:0 0 32px}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.list button{font:600 1.2rem Rubik,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--card);border:0;border-left:8px solid var(--sun);padding:22px 18px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.list button:hover{background:var(--sun);color:#10263f}
+.list button:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
+dialog{width:min(520px,92vw);max-height:85vh;border:0;border-top:8px solid var(--sun);border-radius:12px;padding:24px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,30,.65)}
+dialog h2{margin:0 0 12px}
+dt{font-weight:600;color:var(--blue);margin-top:12px}
+dd{margin:0}
+dialog form button{margin-top:20px;font:600 1rem Rubik,sans-serif;background:var(--sun);color:#10263f;border:0;border-radius:8px;padding:10px 24px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Ирээдүйн мэргэжлээ сонгоорой</h1>
+<p class="lead">Сонирхсон мэргэжил дээрээ дарж суралцах чиглэл, шаардлагатай чадвар, ажлын байр, үүргийг нь танилцаарай.</p>
+<div class="list" id="list"></div>
+</main>
+<dialog id="box" aria-labelledby="t">
+<h2 id="t"></h2>
+<dl id="d"></dl>
+<form method="dialog"><button>Хаах</button></form>
+</dialog>
+<script>
+const details={
+"Эмч":["🩺",{"Суралцах чиглэл":"Анагаах ухаан","Суралцах хугацаа":"Ихэвчлэн 6 жилээс дээш","Шаардлагатай чадвар":"Биологи, хими, хариуцлага, багаар ажиллах","Ажлын байр":"Эмнэлэг, эрүүл мэндийн байгууллага","Үүрэг":"Өвчнийг оношлох, эмчлэх, урьдчилан сэргийлэх."}],
+"Цагдаа":["👮",{"Суралцах чиглэл":"Цагдаа, эрх зүй","Шаардлагатай чадвар":"Хариуцлага, шударга байдал, харилцааны чадвар","Ажлын байр":"Цагдаагийн байгууллага","Үүрэг":"Нийгмийн хэв журам сахиулах, иргэдийн аюулгүй байдлыг хамгаалах."}],
+"Багш":["📚",{"Суралцах чиглэл":"Боловсрол судлал","Шаардлагатай чадвар":"Тэвчээр, харилцаа, тайлбарлах чадвар","Ажлын байр":"Сургууль, боловсролын байгууллага","Үүрэг":"Сурагчдад мэдлэг, боловсрол олгох."}],
+"Инженер":["⚙️",{"Суралцах чиглэл":"Инженерчлэл","Шаардлагатай чадвар":"Математик, физик, асуудал шийдвэрлэх чадвар","Ажлын байр":"Үйлдвэр, барилга, технологийн байгууллага","Үүрэг":"Техник, технологийн шийдэл боловсруулах."}],
+"Программист":["💻",{"Суралцах чиглэл":"Программ хангамж","Шаардлагатай чадвар":"Логик сэтгэлгээ, математик, англи хэл","Ажлын байр":"IT компани, технологийн байгууллага","Үүрэг":"Веб сайт, программ, аппликейшн хөгжүүлэх."}],
+"Хуульч":["⚖️",{"Суралцах чиглэл":"Эрх зүй","Шаардлагатай чадвар":"Судалгаа хийх, дүн шинжилгээ хийх, харилцаа","Ажлын байр":"Хуулийн байгууллага, компани","Үүрэг":"Хууль тайлбарлах, эрх зүйн зөвлөгөө өгөх."}]
+};
+function info(title){
+  const [icon,data]=details[title];
+  document.getElementById("t").textContent=icon+" "+title;
+  const d=document.getElementById("d");
+  d.replaceChildren();
+  for(const [k,v] of Object.entries(data)){
+    const a=document.createElement("dt"),b=document.createElement("dd");
+    a.textContent=k;b.textContent=v;d.append(a,b);
+  }
+  document.getElementById("box").showModal();
+}
+for(const name in details){
+  const b=document.createElement("button");
+  b.textContent=details[name][0]+" "+name;
+  b.onclick=()=>info(name);
+  document.getElementById("list").append(b);
+}
+</script>
+</body>
+</html>
